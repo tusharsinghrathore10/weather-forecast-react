@@ -1,16 +1,49 @@
-# React + Vite
+# Weather Forecast (React)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple weather app built with React. Search for any city and see its current weather.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Search weather by city name
+- Shows temperature, humidity, wind speed and chance of rain
+- Loads Dehradun's weather automatically on startup
+- Loading indicator while data is being fetched
+- Error message when a city is not found
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React (with Vite)
+- Open-Meteo API (geocoding + weather forecast, no API key needed)
+- CSS
 
-## Expanding the ESLint configuration
+## How It Works
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. The user types a city name and clicks Search.
+2. The geocoding API converts the city name into latitude and longitude.
+3. The weather API uses those coordinates to return the current weather.
+4. The data is saved in state, and React re-renders the page.
+
+## React Concepts Used
+
+- Components and props (`App`, `SearchBar`, `WeatherCard`, `WeatherStat`)
+- `useState` for weather, loading and error state
+- `useEffect` to load a default city on first render
+- Controlled input
+- Passing a function as a prop (child to parent communication)
+- `async` / `await` with `fetch`
+- Error handling with `try` / `catch` / `finally`
+
+## Run Locally
+
+```bash
+git clone https://github.com/tusharsinghrathore10/weather-forecast-react.git
+cd weather-forecast-react
+npm install
+npm run dev
+```
+
+## Future Improvements
+
+- 5-day forecast
+- Search by current location
+- Temperature unit toggle (°C / °F)

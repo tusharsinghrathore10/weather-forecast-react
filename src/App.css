@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #dbeafe;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  max-width: 400px;
+  margin: 40px auto;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.weather-card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  margin-top: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.city {
+  margin: 0;
+  color: #1e3a8a;
+}
+
+.temperature-label {
+  margin: 16px 0 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.temperature {
+  margin: 4px 0 20px;
+  font-size: 48px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.stat-label {
+  color: #6b7280;
+}
+
+.stat-value {
+  font-weight: bold;
+  color: #111827;
+}

@@ -5,13 +5,7 @@ import './App.css'
 
 function App() {
 
-  const [weather, setWeather] = useState({
-  city: "Dehradun",
-  temperature: "30°C",
-  humidity: "62%",
-  wind: "12 km/h",
-  rain: "40%",
-});
+const [weather, setWeather] = useState(null);
 
 useEffect(() => {
   handleSearch("Dehradun");
@@ -59,13 +53,15 @@ async function handleSearch(cityName) {
     <SearchBar onSearch={handleSearch} />
     {loading && <p>Loading...</p>}
     {error && <p>{error}</p>}
-    <WeatherCard
+    {weather && (
+  <WeatherCard
     city={weather.city}
     temperature={weather.temperature}
     humidity={weather.humidity}
     wind={weather.wind}
     rain={weather.rain}
-   />
+  />
+)}
     </div>
   )
 }
